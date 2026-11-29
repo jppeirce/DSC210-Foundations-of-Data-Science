@@ -14,10 +14,16 @@ Copy used to build this file: https://github.com/justmarkham/pycon-2016-tutorial
 
 Changes made for DSC 210
 ------------------------
-358 messages (254 ham, 104 spam) were removed because they contain profanity, sexual content,
-or drug references, matched with a keyword list kept by the instructor. 5,214 messages remain
-(4,571 ham, 643 spam; 12.3% spam). Nothing else was changed: message text, duplicates, and the dataset's own
-placeholders (&lt;#&gt;, &lt;DECIMAL&gt;, &lt;URL&gt;, &lt;TIME&gt;) are as in the source.
+1. 358 messages (254 ham, 104 spam) were removed because they contain profanity, sexual content,
+   or drug references, matched with a keyword list kept by the instructor.
+2. 229 more messages (all ham) were removed because they contain placeholder markers (&lt;#&gt;,
+   &lt;DECIMAL&gt;, &lt;TIME&gt;, &lt;URL&gt;, &lt;EMAIL&gt;). They appear to stand in for removed
+   numbers, times, and links; the source documentation does not say. These markers appear only in ham, so a model could
+   learn them as a shortcut.
+3. The HTML code &amp; was converted back to & (70 ham messages).
+
+4,985 messages remain (4,342 ham, 643 spam; 12.9% spam). Otherwise the message text and the
+duplicates are as in the source.
 
 Columns
 -------
@@ -26,5 +32,5 @@ message  the text of the message, as typed
 
 Notes
 -----
-- 389 messages are exact copies of an earlier message (303 ham, 86 spam).
+- 371 messages are exact copies of an earlier message (285 ham, 86 spam).
 - Keyword filtering is imperfect; a few remaining spam messages advertise dating or chat services in mild terms.
